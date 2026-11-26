@@ -1,0 +1,34 @@
+
+---
+- name: Deploy three application containers
+  hosts: vps
+  become: true
+
+  vars:
+    app_image: "erwacht/devops-test-app:1.0"
+    app_author: "erwacht"
+    app_containers:
+      - name: app1
+        port: "8081"
+      - name: app2
+        port: "8082"
+      - name: app3
+        port: "8083"
+
+  tasks:
+    - name: Pull application image
+      community.docker.docker_image:
+        name: "{{ app_image }}"
+        source: pull
+
+    - name: Start application containers
+      community.docker.docker_container:
+        name: "{{ item.name }}"
+        image: "{{ app_image }}"
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "127.0.0.1:{{ item.port }}:8080"
+        env:
+          AUTHOR: "{{ app_author }}"
+      loop: "{{ app_containers }}"

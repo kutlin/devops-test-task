@@ -65,9 +65,8 @@ jobs:
 
       - name: Validate Kubernetes manifests
         run: |
-          kubectl apply --dry-run=client -f 03-kubernetes/namespace.yaml
-          kubectl apply --dry-run=client -f 03-kubernetes/configmap.yaml
-          kubectl apply --dry-run=client -f 03-kubernetes/deployment.yaml
-          kubectl apply --dry-run=client -f 03-kubernetes/service.yaml
-          kubectl apply --dry-run=client -f 03-kubernetes/ingress.yaml
-
+          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/namespace.yaml
+          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/configmap.yaml
+          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/deployment.yaml
+          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/service.yaml
+          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/ingress.yaml

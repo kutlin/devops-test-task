@@ -50,6 +50,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 
   
+  
   validate-kubernetes:
     name: Validate Kubernetes Manifests
     runs-on: ubuntu-latest
@@ -58,15 +59,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup kubectl
-        uses: azure/setup-kubectl@v4
-        with:
-          version: latest
-
       - name: Validate Kubernetes manifests
-        run: |
-          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/namespace.yaml
-          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/configmap.yaml
-          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/deployment.yaml
-          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/service.yaml
-          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/ingress.yaml
+        uses: docker://ghcr.io/yannh/kubeconform:latest
+        with:
+          entrypoint: /kubeconform
+          args: "-strict -summary -kubernetes-version 1.29.0 03-kubernetes/"
+

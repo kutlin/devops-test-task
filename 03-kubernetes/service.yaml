@@ -4,6 +4,8 @@ kind: Service
 metadata:
   name: devops-test-app
   namespace: devops-app
+  labels:
+    app: devops-test-app
 spec:
   type: ClusterIP
   selector:

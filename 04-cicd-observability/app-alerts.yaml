@@ -1,0 +1,21 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: devops-test-app-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: devops-test-app
+      rules:
+        - alert: DevOpsTestAppDown
+          expr: |
+            up{namespace="devops-app", job="devops-test-app"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "DevOps Test Application is unavailable"
+            description: "Application instance {{ $labels.pod }} is not responding to Prometheus scrapes."

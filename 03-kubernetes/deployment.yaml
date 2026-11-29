@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: devops-test-app
-          image: erwacht/devops-test-app:1.0
+          image: erwacht/devops-test-app:1.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

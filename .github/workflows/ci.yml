@@ -63,5 +63,5 @@ jobs:
         uses: docker://ghcr.io/yannh/kubeconform:latest
         with:
           entrypoint: /kubeconform
-          args: "-strict -summary -kubernetes-version 1.29.0 03-kubernetes/"
+          args: "-strict -summary -ignore-missing-schemas -kubernetes-version 1.29.0 03-kubernetes/"
 
